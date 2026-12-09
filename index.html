@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Kuis Seni & Budaya Kelas 2 - Kerajaan Nanas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Pengaturan font utama dan font judul ceria untuk anak SD */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(145deg, #fffbeb 0%, #fef08a 38%, #fde68a 70%, #bbf7d0 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Motif tropis latar belakang Kerajaan Nanas */
+    .pineapple-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.28) 0%, transparent 26%),
+        radial-gradient(circle at 88% 14%, rgba(34, 197, 94, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.24) 0%, transparent 30%),
+        radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.18) 0%, transparent 25%);
+    }
+
+    /* Animasi mengambang halus untuk ikon mahkota dan nanas */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    /* Efek tombol 3D tropis yang ramah disentuh */
+    .btn-tropical {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(180, 83, 9, 0.35);
+    }
+
+    .btn-tropical:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(180, 83, 9, 0.4);
+    }
+
+    .btn-tropical:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(180, 83, 9, 0.35);
+    }
+
+    .btn-emerald {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(4, 120, 87, 0.45);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(4, 120, 87, 0.5);
+    }
+
+    .btn-emerald:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(4, 120, 87, 0.45);
+    }
+
+    /* Kartu pilihan jawaban */
+    .option-card {
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -4px rgba(217, 119, 6, 0.22);
+    }
+
+    /* Scrollbar halus untuk peta nomor soal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(217, 119, 6, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="pineapple-bg selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- Dekorasi SVG Nanas & Mahkota di pojok layar -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <svg class="hidden sm:block absolute -top-6 -left-6 w-32 h-32 opacity-20 text-amber-500 animate-float" viewBox="0 0 120 120" fill="currentColor">
+      <path d="M60 12 L48 34 L34 22 L42 44 L60 48 L78 44 L86 22 L72 34 Z" fill="#16a34a"/>
+      <ellipse cx="60" cy="76" rx="28" ry="34" fill="#f59e0b"/>
+      <path d="M40 58 L80 94 M80 58 L40 94 M36 76 L84 76" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="hidden md:block absolute bottom-4 right-4 w-36 h-36 opacity-20 text-emerald-600 animate-float" style="animation-delay: 1.2s;" viewBox="0 0 120 120" fill="none">
+      <path d="M22 84 L16 42 L44 62 L60 32 L76 62 L104 42 L98 84 Z" fill="#eab308" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="16" cy="38" r="5" fill="#16a34a"/>
+      <circle cx="60" cy="28" r="6" fill="#ef4444"/>
+      <circle cx="104" cy="38" r="5" fill="#16a34a"/>
+    </svg>
+  </div>
+
+  <!-- Wadah Utama Aplikasi -->
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+    <!-- Header Kerajaan Nanas -->
+    <header class="bg-white/90 backdrop-blur-md border-2 border-amber-300 rounded-3xl p-4 sm:p-5 shadow-lg mb-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Ikon SVG Nanas Bermahkota -->
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 border-2 border-amber-600/20 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 80 80" fill="none">
+              <!-- Mahkota emas -->
+              <path d="M20 22 L16 8 L30 16 L40 6 L50 16 L64 8 L60 22 Z" fill="#fef08a" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Daun nanas -->
+              <path d="M40 22 L30 34 L22 27 L28 40 L52 40 L58 27 L50 34 Z" fill="#22c55e" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Badan nanas -->
+              <ellipse cx="40" cy="56" rx="18" ry="20" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+              <!-- Pola belah ketupat nanas -->
+              <path d="M27 46 L53 66 M53 46 L27 66 M24 56 L56 56" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+              <!-- Mata/senyum ceria -->
+              <circle cx="35" cy="54" r="2" fill="#451a03"/>
+              <circle cx="45" cy="54" r="2" fill="#451a03"/>
+              <path d="M36 60 Q40 64 44 60" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold tracking-wide uppercase mb-1">
+              <span>🍍 Kerajaan Nanas</span>
+              <span>•</span>
+              <span>Seni & Budaya Kelas 2 SD</span>
+            </div>
+            <h1 class="font-display text-xl sm:text-3xl font-bold text-amber-950 leading-tight">
+              Kuis Agung Seni & Budaya
+            </h1>
+            <p class="text-xs sm:text-sm text-amber-900/80 font-semibold">
+              60 Soal Pilihan Ganda • Ekspresi, Batik, Musik, Cicak di Dinding & Lagu Nusantara
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel Kontrol Atas: Suara & Kembali ke Beranda -->
+        <div class="flex items-center justify-between sm:justify-end gap-2.5">
+          <button
+            id="btn-toggle-sound"
+            type="button"
+            onclick="toggleSound()"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm border border-amber-300 transition cursor-pointer"
+            aria-label="Aktifkan atau matikan suara efek"
+          >
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Suara: ON</span>
+          </button>
+
+          <button
+            id="btn-home"
+            type="button"
+            onclick="confirmReturnHome()"
+            class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-amber-50 text-amber-950 font-bold text-sm border-2 border-amber-300 transition cursor-pointer"
+          >
+            <span>🏰</span>
+            <span>Menu Utama</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kotak Pesan Notifikasi (Pengganti alert/confirm bawaan browser) -->
+    <div id="toast-banner" class="hidden mb-4 bg-amber-950 text-amber-50 px-4 py-3 rounded-2xl shadow-lg border border-amber-400/40 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-sm font-bold">
+        <span class="text-lg">🍍</span>
+        <span id="toast-message">Pesan</span>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-xs bg-amber-800 hover:bg-amber-700 px-2.5 py-1 rounded-xl font-bold cursor-pointer">
+        Tutup
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: LOBI / PENGATURAN PENJELAJAH KERAJAAN NANAS    -->
+    <!-- ========================================================= -->
+    <section id="screen-lobby" class="space-y-5">
+      <div class="bg-white/95 backdrop-blur-md border-2 border-amber-300 rounded-3xl p-5 sm:p-7 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Kolom Kiri: Identitas Pemain & Mode Kuis -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase mb-2">
+                Selamat Datang di Istana Nanas Emas
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-950">
+                Siap Berpetualang Menjadi Penjaga Seni Kerajaan?
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-1">
+                Jawab setiap soal dengan teliti! Kumpulkan <strong class="text-amber-700">Nanas Emas</strong> dan raih gelar kehormatan tertinggi di Kerajaan Nanas.
+              </p>
+            </div>
+
+            <!-- Input Nama Pemain -->
+            <div>
+              <label for="player-name-input" class="block text-sm font-extrabold text-amber-950 mb-1.5">
+                Nama Penjelajah / Siswa
+              </label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxlength="28"
+                placeholder="Contoh: Raka, Nabila, atau Pangeran Nanas"
+                class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none text-base font-bold text-amber-950 bg-amber-50/50"
+              />
+            </div>
+
+            <!-- Pilihan Mode Bermain -->
+            <div>
+              <label class="block text-sm font-extrabold text-amber-950 mb-2">
+                Pilih Mode Kuis
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  id="mode-full-btn"
+                  onclick="selectQuizMode('full')"
+                  class="mode-btn text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-50 shadow-sm cursor-pointer transition"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-base text-amber-950">👑 Ujian Penuh (60 Soal)</span>
+                    <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white">Lengkap</span>
+                  </div>
+                  <p class="text-xs text-slate-600 font-semibold">
+                    Semua 6 topik kisi-kisi (masing-masing 10 soal) untuk menguji seluruh materi ujian.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  id="mode-topic-btn"
+                  onclick="selectQuizMode('topic')"
+                  class="mode-btn text-left p-4 rounded-2xl border-2 border-amber-200 bg-white hover:border-amber-400 cursor-pointer transition"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-base text-amber-950">🎯 Latihan Per Topik (10 Soal)</span>
+                    <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Fokus</span>
+                  </div>
+                  <p class="text-xs text-slate-600 font-semibold">
+                    Berlatih 10 soal pada salah satu topik kisi-kisi pilihanmu.
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pilihan Topik (Muncul saat mode per topik dipilih) -->
+            <div id="topic-selector-box" class="hidden bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-4">
+              <label for="topic-select" class="block text-sm font-extrabold text-emerald-950 mb-1.5">
+                Pilih Topik Kisi-Kisi (10 Soal)
+              </label>
+              <select
+                id="topic-select"
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-300 bg-white font-bold text-slate-800 focus:border-emerald-500 outline-none"
+              ></select>
+            </div>
+
+            <!-- Opsi Acak Soal & Pilihan -->
+            <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+                Pengaturan Acak Cerdas
+              </div>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span class="text-sm font-bold text-slate-800">Acak urutan nomor soal</span>
+                <input id="shuffle-questions-toggle" type="checkbox" checked class="w-5 h-5 accent-amber-600 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span class="text-sm font-bold text-slate-800">Acak posisi pilihan A, B, C, D secara merata</span>
+                <input id="shuffle-options-toggle" type="checkbox" checked disabled class="w-5 h-5 accent-emerald-600 rounded opacity-80" />
+              </label>
+              <p class="text-xs text-emerald-800 font-semibold">
+                ✓ Jawaban benar otomatis disebar merata ke berbagai huruf (A, B, C, D) setiap kali kuis dimulai atau diacak ulang!
+              </p>
+            </div>
+
+            <!-- Tombol Mulai Kuis -->
+            <button
+              type="button"
+              onclick="startQuiz()"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-amber-950 font-display font-bold text-lg sm:text-xl btn-tropical cursor-pointer flex items-center justify-center gap-2.5"
+            >
+              <span>🍍</span>
+              <span>Mulai Petualangan Kuis!</span>
+              <span>👑</span>
+            </button>
+          </div>
+
+          <!-- Kolom Kanan: Ringkasan 6 Topik Kisi-Kisi -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-amber-50 to-emerald-50/60 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-display text-lg font-bold text-amber-950 mb-1 flex items-center gap-2">
+              <span>📜</span>
+              <span>Kisi-Kisi Seni & Budaya (60 Soal)</span>
+            </h3>
+            <p class="text-xs text-slate-600 font-semibold mb-3.5">
+              Setiap topik terdiri dari 10 soal pilihan ganda yang jelas dan sesuai kurikulum Kelas 2 SD.
+            </p>
+            <ul id="lobby-topics-list" class="space-y-2.5 text-sm"></ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 2: ARENA PERMAINAN KUIS                           -->
+    <!-- ========================================================= -->
+    <section id="screen-quiz" class="hidden space-y-4">
+
+      <!-- Bar Status Pemain, Skor & Progres -->
+      <div class="bg-white/95 backdrop-blur-md border-2 border-amber-300 rounded-3xl p-4 shadow-lg">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5">
+            <div class="text-[11px] font-extrabold uppercase text-amber-700">Penjelajah</div>
+            <div id="hud-player-name" class="font-display font-bold text-sm sm:text-base text-amber-950 truncate">Penjelajah</div>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-300 rounded-2xl p-2.5">
+            <div class="text-[11px] font-extrabold uppercase text-yellow-800">Nanas Emas (Skor)</div>
+            <div id="hud-score" class="font-display font-bold text-base sm:text-lg text-amber-700">🍍 0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
+            <div class="text-[11px] font-extrabold uppercase text-emerald-700">Jawaban Benar</div>
+            <div id="hud-correct" class="font-display font-bold text-base sm:text-lg text-emerald-700">0 / 60</div>
+          </div>
+          <div class="bg-orange-50 border border-orange-200 rounded-2xl p-2.5">
+            <div class="text-[11px] font-extrabold uppercase text-orange-700">Soal Ke</div>
+            <div id="hud-progress-text" class="font-display font-bold text-base sm:text-lg text-orange-800">1 / 60</div>
+          </div>
+        </div>
+
+        <!-- Batang Kemajuan (Progress Bar) -->
+        <div class="mt-3.5">
+          <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border border-amber-200">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 rounded-full transition-all duration-300" style="width: 1.6%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Soal Utama -->
+      <div class="bg-white/95 backdrop-blur-md border-2 border-amber-300 rounded-3xl p-5 sm:p-7 shadow-xl">
+        <!-- Label Topik & Nomor Soal -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="question-topic-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-extrabold">
+            Topik
+          </span>
+          <span id="question-number-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs sm:text-sm font-extrabold">
+            Soal #1
+          </span>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <h2 id="question-text" class="font-display text-lg sm:text-2xl font-bold text-amber-950 leading-snug mb-5">
+          Memuat pertanyaan...
+        </h2>
+
+        <!-- Daftar Pilihan Ganda A, B, C, D -->
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+        <!-- Kotak Umpan Balik & Penjelasan Jawaban -->
+        <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border-2 transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="text-2xl sm:text-3xl leading-none shrink-0 mt-0.5">🎉</div>
+            <div class="space-y-1">
+              <div id="feedback-title" class="font-display font-bold text-base sm:text-lg">Judul Umpan Balik</div>
+              <p id="feedback-explanation" class="text-sm sm:text-base font-semibold leading-relaxed">Penjelasan singkat.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Navigasi Soal -->
+        <div class="mt-6 pt-4 border-t border-amber-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="btn-prev-question"
+            type="button"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-sm border border-amber-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+          >
+            ← Sebelumnya
+          </button>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button
+              type="button"
+              onclick="reshuffleCurrentSession()"
+              class="px-3.5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-extrabold text-xs sm:text-sm border border-emerald-300 cursor-pointer transition"
+              title="Acak ulang urutan soal dan pilihan jawaban"
+            >
+              🔀 Acak Ulang
+            </button>
+
+            <button
+              id="btn-next-question"
+              type="button"
+              onclick="nextQuestion()"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold text-sm sm:text-base btn-emerald cursor-pointer"
+            >
+              Soal Berikutnya →
+            </button>
+
+            <button
+              id="btn-finish-quiz"
+              type="button"
+              onclick="finishQuiz()"
+              class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-amber-950 font-display font-bold text-sm sm:text-base btn-tropical cursor-pointer"
+            >
+              👑 Lihat Hasil Akhir
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peta Nomor Soal (Bisa diklik untuk melompat antar soal) -->
+      <div class="bg-white/90 backdrop-blur-md border-2 border-amber-200 rounded-3xl p-4 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs sm:text-sm font-extrabold text-amber-950">
+            🗺️ Peta Nomor Soal (Klik nomor untuk berpindah)
+          </span>
+          <div class="flex items-center gap-3 text-[11px] sm:text-xs font-bold">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Benar</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Salah</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-amber-200 border border-amber-400 inline-block"></span> Belum</span>
+          </div>
+        </div>
+        <div id="question-map" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 gap-1.5 max-h-40 overflow-y-auto custom-scroll p-1"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 3: HASIL AKHIR & GELAR KERAJAAN NANAS             -->
+    <!-- ========================================================= -->
+    <section id="screen-result" class="hidden space-y-5">
+      <div class="bg-white/95 backdrop-blur-md border-2 border-amber-300 rounded-3xl p-6 sm:p-8 shadow-xl text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 border-2 border-amber-600/20 shadow-lg mb-3 animate-float">
+          <span id="result-trophy-emoji" class="text-4xl">👑</span>
+        </div>
+
+        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-700">
+          Upacara Penganugerahan Kerajaan Nanas
+        </p>
+        <h2 id="result-title" class="font-display text-2xl sm:text-4xl font-bold text-amber-950 mt-1">
+          Luar Biasa, Penjelajah!
+        </h2>
+        <div id="result-rank-badge" class="inline-block mt-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-sm">
+          Gelar: Mahkota Nanas Emas
+        </div>
+        <p id="result-message" class="max-w-xl mx-auto text-sm sm:text-base text-slate-600 font-semibold mt-2.5">
+          Kamu telah menyelesaikan tantangan kuis Seni dan Budaya dengan penuh semangat.
+        </p>
+
+        <!-- Ringkasan Statistik Skor -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-3xl mx-auto mt-6">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold uppercase text-amber-700">Total Nanas Emas</div>
+            <div id="result-score" class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold uppercase text-emerald-700">Jawaban Benar</div>
+            <div id="result-correct" class="font-display text-2xl sm:text-3xl font-bold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold uppercase text-rose-700">Jawaban Salah</div>
+            <div id="result-wrong" class="font-display text-2xl sm:text-3xl font-bold text-rose-700 mt-0.5">0</div>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold uppercase text-sky-700">Nilai Akhir</div>
+            <div id="result-percentage" class="font-display text-2xl sm:text-3xl font-bold text-sky-800 mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Per Topik -->
+        <div class="max-w-3xl mx-auto mt-6 text-left bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5">
+          <h3 class="font-display text-base sm:text-lg font-bold text-amber-950 mb-3">
+            📊 Rapor Capaian Tiap Topik
+          </h3>
+          <div id="result-topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></div>
+        </div>
+
+        <!-- Tombol Aksi Akhir -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+          <button
+            type="button"
+            onclick="playAgainFreshShuffle()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-amber-950 font-display font-bold text-base sm:text-lg btn-tropical cursor-pointer"
+          >
+            🍍 Main Lagi (Acak Baru)
+          </button>
+          <button
+            type="button"
+            onclick="showLobby()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base sm:text-lg btn-emerald cursor-pointer"
+          >
+            🏰 Ganti Mode / Topik
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA TOPIK & BANK 60 SOAL SENI DAN BUDAYA KELAS 2 SD
+          (10 soal per topik = 60 soal lengkap, jelas, dan akurat)
+       ========================================================================= */
+    const TOPICS = [
+      {
+        id: 'ekspresi',
+        number: 1,
+        emoji: '😊',
+        title: 'Macam-Macam Ekspresi Wajah',
+        shortDesc: 'Senang, sedih, marah, terkejut, takut, menangis, tersenyum'
+      },
+      {
+        id: 'batik',
+        number: 2,
+        emoji: '🎨',
+        title: 'Menggambar Batik (Megamendung, Parang, Kawung)',
+        shortDesc: 'Motif awan, lereng/ombak, bulatan/biji kawung, warna & ciri khas'
+      },
+      {
+        id: 'musik-jenis',
+        number: 3,
+        emoji: '🎵',
+        title: 'Alat Musik Melodis dan Alat Musik Ritmis',
+        shortDesc: 'Perbedaan fungsi, contoh melodis dan contoh ritmis'
+      },
+      {
+        id: 'cicak',
+        number: 4,
+        emoji: '🦎',
+        title: 'Melengkapi Lirik Lagu "Cicak di Dinding"',
+        shortDesc: 'Bait dan kata-kata pada lagu anak Cicak-Cicak di Dinding'
+      },
+      {
+        id: 'lagu',
+        number: 5,
+        emoji: '🇮🇩',
+        title: 'Hafalan Lagu Nasional dan Lagu Anak-Anak',
+        shortDesc: 'Mengenal judul lagu nasional dan judul lagu anak-anak'
+      },
+      {
+        id: 'cara-main',
+        number: 6,
+        emoji: '🥁',
+        title: 'Cara Memainkan Alat Musik',
+        shortDesc: 'Ditiup, dipetik, dipukul, digoyangkan/digetarkan, digesek'
+      }
+    ];
+
+    /**
+     * Setiap soal memiliki:
+     * - id: string unik
+     * - topicId: cocok dengan TOPICS.id
+     * - q: teks pertanyaan ramah anak Kelas 2 SD
+     * - correct: jawaban benar
+     * - distractors: 3 pilihan pengecoh yang masuk akal
+     * - exp: penjelasan singkat dan mudah dipahami
+     */
+    const QUESTION_BANK = [
+      /* -----------------------------------------------------------------------
+         TOPIK 1: MACAM-MACAM EKSPRESI WAJAH (10 SOAL)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'eks-01',
+        topicId: 'ekspresi',
+        q: 'Saat diberi hadiah nanas manis oleh Raja Nanas, ekspresi wajah yang paling tepat ditunjukkan adalah ....',
+        correct: 'Tersenyum lebar dan mata berbinar senang',
+        distractors: [
+          'Cemberut dan mengerutkan dahi marah',
+          'Menutup mata karena ketakutan',
+          'Menghela napas panjang penuh kesedihan'
+        ],
+        exp: 'Mendapat hadiah yang disukai membuat hati gembira sehingga wajah tampak tersenyum ceria.'
+      },
+      {
+        id: 'eks-02',
+        topicId: 'ekspresi',
+        q: 'Alis berkerut ke bawah, mata melotot tajam, dan mulut sedikit terbuka menandakan ekspresi ....',
+        correct: 'Marah',
+        distractors: [
+          'Mengantuk',
+          'Tersenyum ramah',
+          'Malas belajar'
+        ],
+        exp: 'Ekspresi marah biasanya terlihat dari alis yang berkerut dan tatapan mata yang menegang.'
+      },
+      {
+        id: 'eks-03',
+        topicId: 'ekspresi',
+        q: 'Ketika mainan kesayangan jatuh dan rusak, wajah adik biasanya terlihat ....',
+        correct: 'Sedih',
+        distractors: [
+          'Tertawa terbahak-bahak',
+          'Sangat bersemangat',
+          'Bangga sekali'
+        ],
+        exp: 'Kehilangan atau merusak barang kesayangan sering membuat kita merasa sedih.'
+      },
+      {
+        id: 'eks-04',
+        topicId: 'ekspresi',
+        q: 'Mulut terbuka membentuk huruf "O" dan mata membulat lebar saat melihat kupu-kupu besar tiba-tiba adalah ekspresi ....',
+        correct: 'Terkejut',
+        distractors: [
+          'Sedih mendalam',
+          'Tertidur pulas',
+          'Bosan'
+        ],
+        exp: 'Ekspresi terkejut muncul saat melihat atau mengalami sesuatu yang terjadi secara tiba-tiba.'
+      },
+      {
+        id: 'eks-05',
+        topicId: 'ekspresi',
+        q: 'Air mata menetes di pipi saat terjatuh dan lutut terluka disebut ....',
+        correct: 'Menangis',
+        distractors: [
+          'Tersenyum',
+          'Bersiul',
+          'Menguap'
+        ],
+        exp: 'Menangis adalah keluarnya air mata akibat rasa sakit, sedih, atau terharu.'
+      },
+      {
+        id: 'eks-06',
+        topicId: 'ekspresi',
+        q: 'Sudut bibir terangkat ke atas dengan lembut dan wajah tampak ramah disebut ....',
+        correct: 'Tersenyum',
+        distractors: [
+          'Cemberut',
+          'Menangis tersedu',
+          'Melotot marah'
+        ],
+        exp: 'Tersenyum adalah ekspresi wajah ramah yang menunjukkan sikap sopan dan senang.'
+      },
+      {
+        id: 'eks-07',
+        topicId: 'ekspresi',
+        q: 'Saat lampu mati mendadak di ruangan gelap, beberapa anak bisa menunjukkan ekspresi ....',
+        correct: 'Takut',
+        distractors: [
+          'Bangga',
+          'Lega',
+          'Puas'
+        ],
+        exp: 'Suasana gelap yang tiba-tiba dapat menimbulkan rasa takut pada sebagian orang.'
+      },
+      {
+        id: 'eks-08',
+        topicId: 'ekspresi',
+        q: 'Mengapa kita perlu mengenali macam-macam ekspresi wajah dalam seni dan kehidupan sehari-hari?',
+        correct: 'Untuk memahami perasaan orang lain dan menyampaikan perasaan dengan tepat',
+        distractors: [
+          'Agar bisa membuat wajah menjadi tidak bergerak selamanya',
+          'Supaya tidak perlu berbicara lagi kepada teman',
+          'Hanya untuk menakut-nakuti adik di rumah'
+        ],
+        exp: 'Ekspresi wajah membantu kita mengetahui apakah teman sedang senang, sedih, atau marah.'
+      },
+      {
+        id: 'eks-09',
+        topicId: 'ekspresi',
+        q: 'Jika temanmu sedang bersedih karena gagal lomba menggambar, sikap yang baik adalah ....',
+        correct: 'Menghiburnya dengan senyum lembut dan memberi semangat',
+        distractors: [
+          'Menertawakannya dengan keras',
+          'Memasang wajah marah kepadanya',
+          'Pergi meninggalkannya tanpa menyapa'
+        ],
+        exp: 'Memberi semangat dengan sikap ramah membantu teman merasa lebih tenang dan tidak sedih lagi.'
+      },
+      {
+        id: 'eks-10',
+        topicId: 'ekspresi',
+        q: 'Manakah pasangan ekspresi dan ciri wajah yang tepat?',
+        correct: 'Senang -> bibir tersenyum dan wajah cerah',
+        distractors: [
+          'Senang -> air mata mengalir deras karena sedih',
+          'Marah -> tersenyum manis sambil melambaikan tangan',
+          'Terkejut -> mata terpejam rapat sambil mendengkur'
+        ],
+        exp: 'Wajah yang cerah dan tersenyum merupakan ciri khas ekspresi senang.'
+      },
+
+      /* -----------------------------------------------------------------------
+         TOPIK 2: MENGGAMBAR BATIK (MEGAMENDUNG, PARANG, KAWUNG) (10 SOAL)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'bat-01',
+        topicId: 'batik',
+        q: 'Batik Megamendung memiliki motif utama yang menyerupai bentuk ....',
+        correct: 'Awan yang bergulung-gulung',
+        distractors: [
+          'Bintang laut dan kerang',
+          'Daun kelapa dan pisang',
+          'Rumah adat dan perahu'
+        ],
+        exp: 'Kata "mega" berarti awan dan "mendung" berarti langit yang teduh, sehingga motifnya berbentuk awan bergulung.'
+      },
+      {
+        id: 'bat-02',
+        topicId: 'batik',
+        q: 'Motif Batik Parang tersusun atas garis-garis miring berulang yang menyerupai ....',
+        correct: 'Ombak laut atau lereng yang berkesinambungan',
+        distractors: [
+          'Lingkaran penuh bunga matahari',
+          'Kotak-kotak papan catur besar',
+          'Gambar burung merak bertengger'
+        ],
+        exp: 'Motif Parang terkenal dengan pola diagonal (miring) yang berulang rapi seperti ombak atau lereng.'
+      },
+      {
+        id: 'bat-03',
+        topicId: 'batik',
+        q: 'Motif Batik Kawung berbentuk bulatan atau lonjong seperti buah/biji kawung yang tersusun rapi adalah ....',
+        correct: 'Batik Kawung',
+        distractors: [
+          'Batik Megamendung',
+          'Batik Parang',
+          'Batik Hujan Gerimis'
+        ],
+        exp: 'Batik Kawung tersusun dari motif bulat lonjong simetris yang menyerupai buah aren/kolang-kaling (kawung).'
+      },
+      {
+        id: 'bat-04',
+        topicId: 'batik',
+        q: 'Ciri khas gradasi warna pada motif Batik Megamendung adalah ....',
+        correct: 'Warna berlapis dari terang ke gelap atau sebaliknya mengikuti bentuk awan',
+        distractors: [
+          'Hanya menggunakan satu titik hitam di tengah kain',
+          'Selalu berwarna putih polos tanpa garis',
+          'Hanya digambar menggunakan pensil kayu tanpa warna'
+        ],
+        exp: 'Batik Megamendung sangat dikenal dengan gradasi warna berlapis yang mengikuti lengkungan awan.'
+      },
+      {
+        id: 'bat-05',
+        topicId: 'batik',
+        q: 'Saat menggambar motif Batik Kawung di buku gambar, bentuk dasar yang sering kita buat berulang adalah ....',
+        correct: 'Bentuk lonjong atau lingkaran yang saling berdekatan secara teratur',
+        distractors: [
+          'Garis zig-zag tajam seperti gergaji',
+          'Awan tebal berlapis-lapis',
+          'Bentuk segitiga acak tanpa pola'
+        ],
+        exp: 'Motif Kawung memiliki pola bulat lonjong yang disusun teratur dan simetris.'
+      },
+      {
+        id: 'bat-06',
+        topicId: 'batik',
+        q: 'Arah garis utama pada motif Batik Parang umumnya adalah ....',
+        correct: 'Miring (diagonal) dari kiri atas ke kanan bawah',
+        distractors: [
+          'Hanya lingkaran kecil terpisah',
+          'Bentuk bintang lima sudut',
+          'Kotak-kotak tanpa garis miring'
+        ],
+        exp: 'Batik Parang bercirikan susunan garis miring berulang yang berpadu dengan isen-isen di sela garisnya.'
+      },
+      {
+        id: 'bat-07',
+        topicId: 'batik',
+        q: 'Apa yang dimaksud dengan "motif" dalam menggambar batik?',
+        correct: 'Corak atau pola hiasan yang diulang untuk membentuk gambar batik',
+        distractors: [
+          'Nama alat untuk menjahit baju',
+          'Tempat menyimpan kain yang kotor',
+          'Kertas pembungkus makanan ringan'
+        ],
+        exp: 'Motif batik adalah pola atau corak hias tertentu seperti awan, parang, atau kawung.'
+      },
+      {
+        id: 'bat-08',
+        topicId: 'batik',
+        q: 'Agar hasil gambar motif batik terlihat rapi saat mewarnai, sebaiknya kita ....',
+        correct: 'Mewarnai searah dan tidak keluar dari garis pola',
+        distractors: [
+          'Mencoret-coret asal-asalan melewati batas garis',
+          'Merobek kertas gambar sebelum selesai',
+          'Menumpahkan air ke seluruh gambar'
+        ],
+        exp: 'Mewarnai dengan rapi dan mengikuti arah pola membuat gambar batik tampak indah dan bersih.'
+      },
+      {
+        id: 'bat-09',
+        topicId: 'batik',
+        q: 'Di bawah ini manakah yang termasuk tiga motif batik pada kisi-kisi kita?',
+        correct: 'Megamendung, Parang, dan Kawung',
+        distractors: [
+          'Segitiga, Trapesium, dan Kubus',
+          'Pianika, Seruling, dan Gendang',
+          'Cicak, Nyamuk, dan Semut'
+        ],
+        exp: 'Batik Megamendung, Batik Parang, dan Batik Kawung adalah motif batik Nusantara yang kita pelajari.'
+      },
+      {
+        id: 'bat-10',
+        topicId: 'batik',
+        q: 'Jika kita menggambar motif awan yang membesar dan berlapis-lapis di bagian tepi hingga tengah, motif batik tersebut mirip ....',
+        correct: 'Batik Megamendung',
+        distractors: [
+          'Batik Kawung',
+          'Batik Parang',
+          'Batik Polos'
+        ],
+        exp: 'Motif awan berlapis yang membesar merupakan ciri utama dari Batik Megamendung.'
+      },
+
+      /* -----------------------------------------------------------------------
+         TOPIK 3: ALAT MUSIK MELODIS DAN ALAT MUSIK RITMIS (10 SOAL)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'mus-01',
+        topicId: 'musik-jenis',
+        q: 'Alat musik yang berfungsi memainkan susunan nada (seperti do-re-mi-fa-sol) untuk membentuk melodi lagu disebut ....',
+        correct: 'Alat musik melodis',
+        distractors: [
+          'Alat musik ritmis',
+          'Alat musik dapur',
+          'Alat tulis gambar'
+        ],
+        exp: 'Alat musik melodis menghasilkan nada-nada yang berbeda sehingga dapat memainkan melodi lagu.'
+      },
+      {
+        id: 'mus-02',
+        topicId: 'musik-jenis',
+        q: 'Alat musik yang berfungsi mengatur irama atau ketukan lagu tanpa nada tertentu disebut ....',
+        correct: 'Alat musik ritmis',
+        distractors: [
+          'Alat musik melodis',
+          'Alat musik tiup bernada',
+          'Alat pewarna kain'
+        ],
+        exp: 'Alat musik ritmis menjaga ketukan dan irama lagu agar tetap teratur.'
+      },
+      {
+        id: 'mus-03',
+        topicId: 'musik-jenis',
+        q: 'Contoh alat musik melodis yang sering dimainkan di sekolah adalah ....',
+        correct: 'Pianika',
+        distractors: [
+          'Tamborin',
+          'Marakas',
+          'Triangle'
+        ],
+        exp: 'Pianika memiliki tuts bernada (do, re, mi, fa, sol, la, si, do) sehingga termasuk alat musik melodis.'
+      },
+      {
+        id: 'mus-04',
+        topicId: 'musik-jenis',
+        q: 'Contoh alat musik ritmis yang dimainkan dengan cara dipukul adalah ....',
+        correct: 'Gendang',
+        distractors: [
+          'Seruling',
+          'Pianika',
+          'Biola'
+        ],
+        exp: 'Gendang berfungsi mengatur irama/ketukan sehingga termasuk alat musik ritmis.'
+      },
+      {
+        id: 'mus-05',
+        topicId: 'musik-jenis',
+        q: 'Di antara alat musik berikut, manakah yang termasuk alat musik melodis?',
+        correct: 'Seruling',
+        distractors: [
+          'Marakas',
+          'Tamborin',
+          'Kastanyet'
+        ],
+        exp: 'Seruling dapat menghasilkan tinggi rendah nada sehingga merupakan alat musik melodis.'
+      },
+      {
+        id: 'mus-06',
+        topicId: 'musik-jenis',
+        q: 'Alat musik segitiga dari logam yang berbunyi "ting-ting" saat dipukul dengan stik kecil disebut ....',
+        correct: 'Triangle (alat musik ritmis)',
+        distractors: [
+          'Pianika (alat musik melodis)',
+          'Gitar (alat musik melodis)',
+          'Seruling (alat musik melodis)'
+        ],
+        exp: 'Triangle adalah alat musik ritmis yang memberi aksen ketukan pada lagu.'
+      },
+      {
+        id: 'mus-07',
+        topicId: 'musik-jenis',
+        q: 'Perbedaan utama alat musik melodis dan alat musik ritmis adalah ....',
+        correct: 'Melodis memainkan nada/melodi, sedangkan ritmis mengatur irama/ketukan',
+        distractors: [
+          'Melodis tidak berbunyi, sedangkan ritmis selalu bernyanyi',
+          'Ritmis memainkan lagu, sedangkan melodis tidak punya nada',
+          'Tidak ada perbedaan sama sekali'
+        ],
+        exp: 'Alat musik melodis menghasilkan nada, sedangkan alat musik ritmis menjaga ketukan/irama.'
+      },
+      {
+        id: 'mus-08',
+        topicId: 'musik-jenis',
+        q: 'Marakas dan tamborin termasuk ke dalam kelompok alat musik ....',
+        correct: 'Ritmis',
+        distractors: [
+          'Melodis',
+          'Petik bernada',
+          'Gesek bernada'
+        ],
+        exp: 'Marakas dan tamborin dipakai untuk mengiringi ketukan dan irama lagu sehingga tergolong alat musik ritmis.'
+      },
+      {
+        id: 'mus-09',
+        topicId: 'musik-jenis',
+        q: 'Gitar dan angklung dapat memainkan susunan nada sehingga tergolong alat musik ....',
+        correct: 'Melodis',
+        distractors: [
+          'Ritmis',
+          'Hiasan dinding',
+          'Penanda waktu'
+        ],
+        exp: 'Gitar dan angklung memiliki nada sehingga dapat membawakan melodi lagu.'
+      },
+      {
+        id: 'mus-10',
+        topicId: 'musik-jenis',
+        q: 'Kelompok manakah yang semuanya merupakan alat musik ritmis?',
+        correct: 'Gendang, tamborin, dan marakas',
+        distractors: [
+          'Pianika, seruling, dan gitar',
+          'Biola, pianika, dan suling',
+          'Gitar, seruling, dan drum melodis'
+        ],
+        exp: 'Gendang, tamborin, dan marakas adalah contoh alat musik ritmis pengiring irama.'
+      },
+
+      /* -----------------------------------------------------------------------
+         TOPIK 4: MELENGKAPI LIRIK LAGU "CICAK DI DINDING" (10 SOAL)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'cic-01',
+        topicId: 'cicak',
+        q: 'Lengkapi baris pertama lagu ini: "Cicak-cicak di ...."',
+        correct: 'dinding',
+        distractors: [
+          'pohon',
+          'awan',
+          'sungai'
+        ],
+        exp: 'Baris pertama lagu anak tersebut berbunyi: "Cicak-cicak di dinding".'
+      },
+      {
+        id: 'cic-02',
+        topicId: 'cicak',
+        q: 'Lengkapi lirik berikut: "Cicak-cicak di dinding, diam-diam ...."',
+        correct: 'merayap',
+        distractors: [
+          'melompat',
+          'terbang',
+          'berenang'
+        ],
+        exp: 'Lirik lengkapnya adalah "Cicak-cicak di dinding, diam-diam merayap".'
+      },
+      {
+        id: 'cic-03',
+        topicId: 'cicak',
+        q: 'Setelah "diam-diam merayap", baris berikutnya pada lagu Cicak di Dinding adalah ....',
+        correct: 'Datang seekor nyamuk',
+        distractors: [
+          'Turun hujan lebat',
+          'Berbunyi suara lonceng',
+          'Terbit matahari pagi'
+        ],
+        exp: 'Urutan liriknya: "Cicak-cicak di dinding, diam-diam merayap, datang seekor nyamuk..."'
+      },
+      {
+        id: 'cic-04',
+        topicId: 'cicak',
+        q: 'Lengkapi bagian akhir lagu ini: "Datang seekor nyamuk, hap! Lalu ...."',
+        correct: 'ditangkap',
+        distractors: [
+          'dilepas',
+          'diterbangkan',
+          'disimpan'
+        ],
+        exp: 'Bagian akhir lagu berbunyi: "...datang seekor nyamuk, hap! Lalu ditangkap".'
+      },
+      {
+        id: 'cic-05',
+        topicId: 'cicak',
+        q: 'Kata seru yang menggambarkan gerakan cepat cicak saat menangkap nyamuk pada lagu tersebut adalah ....',
+        correct: 'hap!',
+        distractors: [
+          'hoaks!',
+          'hore!',
+          'halo!'
+        ],
+        exp: 'Pada lirik lagu tertulis "...datang seekor nyamuk, hap! Lalu ditangkap".'
+      },
+      {
+        id: 'cic-06',
+        topicId: 'cicak',
+        q: 'Hewan yang datang pada lagu "Cicak di Dinding" adalah seekor ....',
+        correct: 'nyamuk',
+        distractors: [
+          'kucing',
+          'gajah',
+          'burung'
+        ],
+        exp: 'Dalam lagu disebutkan "datang seekor nyamuk".'
+      },
+      {
+        id: 'cic-07',
+        topicId: 'cicak',
+        q: 'Bagaimana cara cicak berjalan menurut lirik "diam-diam merayap"?',
+        correct: 'Perlahan dan merayap di dinding',
+        distractors: [
+          'Terbang tinggi di angkasa',
+          'Melompat jauh seperti katak',
+          'Berlari kencang di jalan raya'
+        ],
+        exp: 'Cicak merayap pelan-pelan di dinding sebelum menangkap mangsanya.'
+      },
+      {
+        id: 'cic-08',
+        topicId: 'cicak',
+        q: 'Susunlah lirik lagu berikut dengan urutan yang benar: (1) Datang seekor nyamuk (2) Cicak-cicak di dinding (3) Hap! Lalu ditangkap (4) Diam-diam merayap',
+        correct: '2 - 4 - 1 - 3',
+        distractors: [
+          '1 - 2 - 3 - 4',
+          '4 - 3 - 2 - 1',
+          '2 - 1 - 4 - 3'
+        ],
+        exp: 'Urutan yang benar: Cicak-cicak di dinding (2), diam-diam merayap (4), datang seekor nyamuk (1), hap! Lalu ditangkap (3).'
+      },
+      {
+        id: 'cic-09',
+        topicId: 'cicak',
+        q: 'Lagu "Cicak di Dinding" termasuk jenis lagu ....',
+        correct: 'Lagu anak-anak',
+        distractors: [
+          'Lagu kebangsaan',
+          'Lagu daerah sedih',
+          'Lagu mars tentara'
+        ],
+        exp: '"Cicak di Dinding" adalah lagu anak-anak yang riang, pendek, dan mudah dinyanyikan.'
+      },
+      {
+        id: 'cic-10',
+        topicId: 'cicak',
+        q: 'Jika barisnya ".... merayap, datang seekor nyamuk", kata yang tepat untuk melengkapi bagian rumpang tersebut adalah ....',
+        correct: 'Diam-diam',
+        distractors: [
+          'Ramai-ramai',
+          'Tinggi-tinggi',
+          'Jauh-jauh'
+        ],
+        exp: 'Lirik yang tepat adalah "diam-diam merayap".'
+      },
+
+      /* -----------------------------------------------------------------------
+         TOPIK 5: HAFALAN 2 JUDUL LAGU NASIONAL & 2 JUDUL LAGU ANAK-ANAK (10 SOAL)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'lag-01',
+        topicId: 'lagu',
+        q: 'Manakah yang termasuk contoh judul lagu wajib nasional?',
+        correct: 'Garuda Pancasila',
+        distractors: [
+          'Balonku Ada Lima',
+          'Cicak di Dinding',
+          'Naik Kereta Api'
+        ],
+        exp: '"Garuda Pancasila" adalah salah satu lagu nasional yang membangkitkan rasa cinta tanah air.'
+      },
+      {
+        id: 'lag-02',
+        topicId: 'lagu',
+        q: 'Manakah yang merupakan judul lagu anak-anak?',
+        correct: 'Balonku Ada Lima',
+        distractors: [
+          'Indonesia Raya',
+          'Maju Tak Gentar',
+          'Berkibarlah Benderaku'
+        ],
+        exp: '"Balonku Ada Lima" adalah lagu anak-anak ceria yang menceritakan warna-warni balon.'
+      },
+      {
+        id: 'lag-03',
+        topicId: 'lagu',
+        q: 'Lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera berjudul ....',
+        correct: 'Indonesia Raya',
+        distractors: [
+          'Pelangi-Pelangi',
+          'Bintang Kecil',
+          'Naik Kereta Api'
+        ],
+        exp: '"Indonesia Raya" adalah lagu kebangsaan Indonesia.'
+      },
+      {
+        id: 'lag-04',
+        topicId: 'lagu',
+        q: 'Lagu anak-anak yang menceritakan perjalanan naik kereta bersama teman-teman berjudul ....',
+        correct: 'Naik Kereta Api',
+        distractors: [
+          'Garuda Pancasila',
+          'Indonesia Raya',
+          'Maju Tak Gentar'
+        ],
+        exp: '"Naik Kereta Api" (tut... tut... tut...) adalah lagu anak-anak yang gembira.'
+      },
+      {
+        id: 'lag-05',
+        topicId: 'lagu',
+        q: 'Pasangan yang tepat antara 2 judul lagu nasional dan 2 judul lagu anak-anak adalah ....',
+        correct: 'Nasional: Indonesia Raya & Garuda Pancasila | Anak: Balonku Ada Lima & Naik Kereta Api',
+        distractors: [
+          'Nasional: Balonku Ada Lima & Cicak di Dinding | Anak: Indonesia Raya & Maju Tak Gentar',
+          'Nasional: Pelangi & Bintang Kecil | Anak: Garuda Pancasila & Indonesia Raya',
+          'Nasional: Naik Kereta Api & Balonku | Anak: Indonesia Raya & Garuda Pancasila'
+        ],
+        exp: 'Indonesia Raya dan Garuda Pancasila adalah lagu nasional, sedangkan Balonku Ada Lima dan Naik Kereta Api adalah lagu anak-anak.'
+      },
+      {
+        id: 'lag-06',
+        topicId: 'lagu',
+        q: 'Lagu anak-anak yang menggambarkan keindahan warna di langit setelah hujan berjudul ....',
+        correct: 'Pelangi-Pelangi',
+        distractors: [
+          'Indonesia Raya',
+          'Garuda Pancasila',
+          'Maju Tak Gentar'
+        ],
+        exp: '"Pelangi-Pelangi" adalah lagu anak-anak yang indah dan mudah diingat.'
+      },
+      {
+        id: 'lag-07',
+        topicId: 'lagu',
+        q: 'Lagu nasional yang bersemangat dan mengajak kita tidak gentar membela kebenaran berjudul ....',
+        correct: 'Maju Tak Gentar',
+        distractors: [
+          'Bintang Kecil',
+          'Cicak di Dinding',
+          'Balonku Ada Lima'
+        ],
+        exp: '"Maju Tak Gentar" merupakan lagu nasional yang penuh semangat juang.'
+      },
+      {
+        id: 'lag-08',
+        topicId: 'lagu',
+        q: 'Saat menyanyikan lagu nasional seperti "Indonesia Raya" atau "Garuda Pancasila", sikap tubuh kita sebaiknya ....',
+        correct: 'Berdiri tegak dan bersikap khidmat (sopan)',
+        distractors: [
+          'Berlari-lari sambil bercanda',
+          'Tiduran di lantai kelas',
+          'Saling mendorong teman'
+        ],
+        exp: 'Menyanyikan lagu nasional sebaiknya dilakukan dengan sikap tegak, tertib, dan penuh hormat.'
+      },
+      {
+        id: 'lag-09',
+        topicId: 'lagu',
+        q: 'Manakah kelompok judul lagu yang semuanya merupakan lagu anak-anak?',
+        correct: 'Bintang Kecil dan Naik Kereta Api',
+        distractors: [
+          'Indonesia Raya dan Garuda Pancasila',
+          'Garuda Pancasila dan Bintang Kecil',
+          'Maju Tak Gentar dan Indonesia Raya'
+        ],
+        exp: '"Bintang Kecil" dan "Naik Kereta Api" adalah lagu anak-anak.'
+      },
+      {
+        id: 'lag-10',
+        topicId: 'lagu',
+        q: 'Mengapa kita menghafal judul dan lirik lagu nasional serta lagu anak-anak?',
+        correct: 'Untuk menumbuhkan rasa cinta tanah air dan bernyanyi dengan gembira',
+        distractors: [
+          'Agar lupa dengan nama-nama lagu sendiri',
+          'Supaya tidak pernah bernyanyi di kelas',
+          'Hanya untuk perlombaan tidur siang'
+        ],
+        exp: 'Lagu nasional menumbuhkan rasa cinta tanah air, sedangkan lagu anak-anak membuat suasana belajar ceria.'
+      },
+
+      /* -----------------------------------------------------------------------
+         TOPIK 6: CARA MEMAINKAN ALAT MUSIK (10 SOAL)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'car-01',
+        topicId: 'cara-main',
+        q: 'Alat musik seruling dan pianika dimainkan dengan cara ....',
+        correct: 'Ditiup',
+        distractors: [
+          'Dipetik',
+          'Digesek',
+          'Digoyangkan'
+        ],
+        exp: 'Seruling dan pianika menghasilkan bunyi ketika udara ditiupkan ke dalamnya.'
+      },
+      {
+        id: 'car-02',
+        topicId: 'cara-main',
+        q: 'Alat musik gitar dimainkan dengan cara ....',
+        correct: 'Dipetik',
+        distractors: [
+          'Ditiup',
+          'Digoyangkan',
+          'Ditepuk dengan kaki'
+        ],
+        exp: 'Senar pada gitar dipetik menggunakan jari atau plektrum agar bergetar dan berbunyi.'
+      },
+      {
+        id: 'car-03',
+        topicId: 'cara-main',
+        q: 'Alat musik gendang dan triangle dimainkan dengan cara ....',
+        correct: 'Dipukul',
+        distractors: [
+          'Ditiup',
+          'Digesek',
+          'Dipotong'
+        ],
+        exp: 'Gendang dan triangle berbunyi saat dipukul (dengan telapak tangan atau pemukul khusus).'
+      },
+      {
+        id: 'car-04',
+        topicId: 'cara-main',
+        q: 'Alat musik angklung dan marakas dimainkan dengan cara ....',
+        correct: 'Digoyangkan atau digetarkan',
+        distractors: [
+          'Ditiup ujungnya',
+          'Dipetik senarnya',
+          'Ditekan tombol komputer'
+        ],
+        exp: 'Angklung digoyangkan agar bambunya bergetar, sedangkan marakas digoyangkan agar butiran di dalamnya berbunyi.'
+      },
+      {
+        id: 'car-05',
+        topicId: 'cara-main',
+        q: 'Alat musik biola dan rebab umumnya dimainkan dengan cara ....',
+        correct: 'Digesek',
+        distractors: [
+          'Ditiup',
+          'Dikocok seperti botol',
+          'Dilemparkan'
+        ],
+        exp: 'Biola dan rebab menghasilkan bunyi merdu dengan cara menggesekkan penggesek (bow) pada senarnya.'
+      },
+      {
+        id: 'car-06',
+        topicId: 'cara-main',
+        q: 'Jika sebuah alat musik memiliki senar seperti gitar atau kecapi, cara memainkannya yang paling tepat adalah ....',
+        correct: 'Dipetik',
+        distractors: [
+          'Ditiup lubangnya',
+          'Digoyang-goyangkan ke atas',
+          'Ditutup kain tebal'
+        ],
+        exp: 'Alat musik bersenar seperti gitar dan kecapi dimainkan dengan cara dipetik.'
+      },
+      {
+        id: 'car-07',
+        topicId: 'cara-main',
+        q: 'Tamborin dapat dimainkan dengan cara ....',
+        correct: 'Dipukul atau digoyangkan',
+        distractors: [
+          'Ditiup seperti terompet',
+          'Digesek dengan biola',
+          'Dipetik seperti gitar'
+        ],
+        exp: 'Tamborin memiliki membran kulit dan kerincingan logam sehingga bisa dipukul maupun digoyangkan.'
+      },
+      {
+        id: 'car-08',
+        topicId: 'cara-main',
+        q: 'Alat musik manakah yang cara memainkannya SAMA dengan seruling?',
+        correct: 'Pianika',
+        distractors: [
+          'Gendang',
+          'Marakas',
+          'Gitar'
+        ],
+        exp: 'Seruling dan pianika sama-sama dimainkan dengan cara ditiup.'
+      },
+      {
+        id: 'car-09',
+        topicId: 'cara-main',
+        q: 'Alat musik manakah yang cara memainkannya SAMA dengan angklung?',
+        correct: 'Marakas',
+        distractors: [
+          'Seruling',
+          'Gitar',
+          'Biola'
+        ],
+        exp: 'Angklung dan marakas sama-sama dimainkan dengan cara digoyangkan.'
+      },
+      {
+        id: 'car-10',
+        topicId: 'cara-main',
+        q: 'Pasangan alat musik dan cara memainkannya yang benar adalah ....',
+        correct: 'Gendang -> dipukul dan Gitar -> dipetik',
+        distractors: [
+          'Gendang -> ditiup dan Gitar -> digoyangkan',
+          'Seruling -> dipukul dan Angklung -> ditiup',
+          'Marakas -> dipetik dan Pianika -> digesek'
+        ],
+        exp: 'Gendang dimainkan dengan cara dipukul, sedangkan gitar dimainkan dengan cara dipetik.'
+      }
+    ];
+
+    /* =========================================================================
+       2. EFEK SUARA SEDERHANA MENGGUNAKAN WEB AUDIO API (TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          // Nada ceria naik (Do - Mi - Sol)
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else if (type === 'wrong') {
+          // Nada lembut turun
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(195, now + 0.24);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.12);
+            g.gain.setValueAtTime(0.15, now + idx * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.28);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + idx * 0.12);
+            o.stop(now + idx * 0.12 + 0.3);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser membatasi audio
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Suara: ON';
+        playTone('click');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Suara: OFF';
+      }
+    }
+
+    /* =========================================================================
+       3. STATE APLIKASI & ALGORITMA PENGACAKAN MERATA (A, B, C, D)
+       ========================================================================= */
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const POINTS_PER_CORRECT = 10;
+
+    let selectedMode = 'full'; // 'full' (60 soal) atau 'topic' (10 soal)
+    let playerName = 'Penjelajah Nanas';
+    let sessionQuestions = []; // Array soal aktif lengkap dengan pilihan teracak & posisi jawaban benar
+    let currentIndex = 0;
+    let userAnswers = {}; // { [index]: { selectedLetter, isCorrect, correctLetter } }
+    let score = 0;
+
+    /**
+     * Fisher-Yates shuffle untuk mengacak array secara acak murni
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Membangun urutan posisi huruf jawaban benar (0=A, 1=B, 2=C, 3=D) yang
+     * tersebar merata di seluruh jumlah soal sehingga tidak menumpuk di satu huruf saja.
+     */
+    function generateBalancedCorrectPositions(totalQuestions) {
+      const positions = [];
+      for (let i = 0; i < totalQuestions; i++) {
+        positions.push(i % LETTERS.length);
+      }
+      // Acak urutan posisi agar tidak berpola berulang A-B-C-D-A-B-C-D
+      return shuffleArray(positions);
+    }
+
+    /**
+     * Menyiapkan paket soal untuk sesi kuis dengan pengacakan pilihan ganda merata
+     */
+    function buildQuizSession() {
+      let pool = [];
+
+      if (selectedMode === 'topic') {
+        const topicId = document.getElementById('topic-select').value;
+        pool = QUESTION_BANK.filter(q => q.topicId === topicId);
+      } else {
+        pool = [...QUESTION_BANK];
+      }
+
+      const shuffleQ = document.getElementById('shuffle-questions-toggle').checked;
+      const orderedQuestions = shuffleQ ? shuffleArray(pool) : pool;
+
+      // Target huruf posisi jawaban benar yang merata untuk setiap soal
+      const balancedTargetIndices = generateBalancedCorrectPositions(orderedQuestions.length);
+
+      return orderedQuestions.map((item, idx) => {
+        const shuffledDistractors = shuffleArray(item.distractors);
+        const targetPos = balancedTargetIndices[idx];
+
+        // Sisipkan jawaban benar pada posisi targetPos (0..3)
+        const arrangedTexts = [...shuffledDistractors];
+        arrangedTexts.splice(targetPos, 0, item.correct);
+
+        const options = arrangedTexts.map((text, optIdx) => ({
+          letter: LETTERS[optIdx],
+          text,
+          isCorrect: text === item.correct
+        }));
+
+        const correctOption = options.find(o => o.isCorrect);
+
+        return {
+          ...item,
+          displayNumber: idx + 1,
+          options,
+          correctLetter: correctOption ? correctOption.letter : 'A'
+        };
+      });
+    }
+
+    /* =========================================================================
+       4. NAVIGASI LAYAR & UI LOBI
+       ========================================================================= */
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    function initLobby() {
+      const topicSelect = document.getElementById('topic-select');
+      const lobbyList = document.getElementById('lobby-topics-list');
+
+      topicSelect.innerHTML = '';
+      lobbyList.innerHTML = '';
+
+      TOPICS.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `${t.number}. ${t.emoji} ${t.title} (10 Soal)`;
+        topicSelect.appendChild(opt);
+
+        const li = document.createElement('li');
+        li.className = 'bg-white/90 border border-amber-200 rounded-xl p-2.5 flex items-start gap-2.5';
+        li.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${t.number}</span>
+          <div class="min-w-0 flex-1">
+            <div class="font-extrabold text-amber-950 text-xs sm:text-sm leading-snug">${t.emoji} ${t.title}</div>
+            <div class="text-[11px] text-slate-600 font-semibold">${t.shortDesc}</div>
+          </div>
+          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">10 soal</span>
+        `;
+        lobbyList.appendChild(li);
+      });
+    }
+
+    function selectQuizMode(mode) {
+      playTone('click');
+      selectedMode = mode;
+      const fullBtn = document.getElementById('mode-full-btn');
+      const topicBtn = document.getElementById('mode-topic-btn');
+      const topicBox = document.getElementById('topic-selector-box');
+
+      if (mode === 'full') {
+        fullBtn.className = 'mode-btn text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-50 shadow-sm cursor-pointer transition';
+        topicBtn.className = 'mode-btn text-left p-4 rounded-2xl border-2 border-amber-200 bg-white hover:border-amber-400 cursor-pointer transition';
+        topicBox.classList.add('hidden');
+      } else {
+        topicBtn.className = 'mode-btn text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 shadow-sm cursor-pointer transition';
+        fullBtn.className = 'mode-btn text-left p-4 rounded-2xl border-2 border-amber-200 bg-white hover:border-amber-400 cursor-pointer transition';
+        topicBox.classList.remove('hidden');
+      }
+    }
+
+    function switchScreen(screenId) {
+      ['screen-lobby', 'screen-quiz', 'screen-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const homeBtn = document.getElementById('btn-home');
+      if (screenId === 'screen-lobby') {
+        homeBtn.classList.add('hidden');
+      } else {
+        homeBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLobby() {
+      playTone('click');
+      hideToast();
+      switchScreen('screen-lobby');
+    }
+
+    function confirmReturnHome() {
+      playTone('click');
+      const answeredCount = Object.keys(userAnswers).length;
+      if (answeredCount > 0 && !document.getElementById('screen-quiz').classList.contains('hidden')) {
+        showToast('Kembali ke Menu Utama. Kamu bisa memulai ulang sesi kuis kapan saja!');
+      }
+      switchScreen('screen-lobby');
+    }
+
+    /* =========================================================================
+       5. LOGIKA PERMAINAN KUIS, UMPAN BALIK & NAVIGASI SOAL
+       ========================================================================= */
+    function startQuiz() {
+      playTone('click');
+      hideToast();
+
+      const inputVal = document.getElementById('player-name-input').value.trim();
+      playerName = inputVal || 'Penjelajah Nanas';
+
+      sessionQuestions = buildQuizSession();
+      currentIndex = 0;
+      userAnswers = {};
+      score = 0;
+
+      document.getElementById('hud-player-name').textContent = playerName;
+      switchScreen('screen-quiz');
+      renderQuestion();
+      renderQuestionMap();
+      updateHUD();
+    }
+
+    function reshuffleCurrentSession() {
+      playTone('click');
+      sessionQuestions = buildQuizSession();
+      currentIndex = 0;
+      userAnswers = {};
+      score = 0;
+
+      renderQuestion();
+      renderQuestionMap();
+      updateHUD();
+      showToast('Urutan soal dan pilihan jawaban (A, B, C, D) telah diacak ulang secara merata!');
+    }
+
+    function getTopicById(topicId) {
+      return TOPICS.find(t => t.id === topicId) || TOPICS[0];
+    }
+
+    function renderQuestion() {
+      const qObj = sessionQuestions[currentIndex];
+      const topic = getTopicById(qObj.topicId);
+      const savedAnswer = userAnswers[currentIndex] || null;
+
+      document.getElementById('question-topic-badge').textContent =
+        `Topik ${topic.number}: ${topic.emoji} ${topic.title}`;
+      document.getElementById('question-number-badge').textContent =
+        `Soal #${currentIndex + 1} dari ${sessionQuestions.length}`;
+      document.getElementById('question-text').textContent = qObj.q;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      qObj.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cardClass =
+          'option-card w-full text-left p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/40 hover:bg-amber-100/70 hover:border-amber-400 flex items-center gap-3.5 cursor-pointer';
+        let badgeClass =
+          'w-9 h-9 rounded-xl bg-amber-200 text-amber-950 font-display font-bold text-base flex items-center justify-center shrink-0';
+        let statusTag = '';
+
+        if (savedAnswer) {
+          btn.disabled = true;
+          btn.classList.remove('cursor-pointer', 'hover:bg-amber-100/70', 'hover:border-amber-400');
+
+          if (opt.isCorrect) {
+            cardClass =
+              'option-card w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 shadow-sm flex items-center gap-3.5';
+            badgeClass =
+              'w-9 h-9 rounded-xl bg-emerald-600 text-white font-display font-bold text-base flex items-center justify-center shrink-0';
+            statusTag = `<span class="ml-auto text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-600 text-white shrink-0">✓ Benar</span>`;
+          } else if (opt.letter === savedAnswer.selectedLetter && !savedAnswer.isCorrect) {
+            cardClass =
+              'option-card w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3.5';
+            badgeClass =
+              'w-9 h-9 rounded-xl bg-rose-600 text-white font-display font-bold text-base flex items-center justify-center shrink-0';
+            statusTag = `<span class="ml-auto text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-600 text-white shrink-0">✕ Pilihanmu</span>`;
+          } else {
+            cardClass =
+              'option-card w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 opacity-75 flex items-center gap-3.5';
+            badgeClass =
+              'w-9 h-9 rounded-xl bg-slate-200 text-slate-700 font-display font-bold text-base flex items-center justify-center shrink-0';
+          }
+        }
+
+        btn.className = cardClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${opt.letter}</span>
+          <span class="font-bold text-sm sm:text-base text-slate-800 leading-snug">${escapeHtml(opt.text)}</span>
+          ${statusTag}
+        `;
+
+        if (!savedAnswer) {
+          btn.addEventListener('click', () => handleSelectOption(opt.letter));
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      renderFeedback(qObj, savedAnswer);
+      updateNavigationButtons();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function handleSelectOption(chosenLetter) {
+      if (userAnswers[currentIndex]) return;
+
+      const qObj = sessionQuestions[currentIndex];
+      const chosenOption = qObj.options.find(o => o.letter === chosenLetter);
+      const isCorrect = Boolean(chosenOption && chosenOption.isCorrect);
+
+      userAnswers[currentIndex] = {
+        selectedLetter: chosenLetter,
+        correctLetter: qObj.correctLetter,
+        isCorrect
+      };
+
+      if (isCorrect) {
+        score += POINTS_PER_CORRECT;
+        playTone('correct');
+      } else {
+        playTone('wrong');
+      }
+
+      updateHUD();
+      renderQuestion();
+      renderQuestionMap();
+    }
+
+    function renderFeedback(qObj, savedAnswer) {
+      const box = document.getElementById('feedback-box');
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const exp = document.getElementById('feedback-explanation');
+
+      if (!savedAnswer) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.classList.remove('hidden');
+      if (savedAnswer.isCorrect) {
+        box.className = 'mt-5 rounded-2xl p-4 sm:p-5 border-2 border-emerald-400 bg-emerald-50/95 text-emerald-950';
+        icon.textContent = '🍍';
+        title.textContent = `Hebat! Jawabanmu Benar (+${POINTS_PER_CORRECT} Nanas Emas)`;
+        exp.textContent = qObj.exp;
+      } else {
+        box.className = 'mt-5 rounded-2xl p-4 sm:p-5 border-2 border-rose-400 bg-rose-50/95 text-rose-950';
+        icon.textContent = '💡';
+        title.textContent = `Belum Tepat — Jawaban yang Benar adalah Pilihan ${savedAnswer.correctLetter}`;
+        exp.textContent = `${qObj.exp}`;
+      }
+    }
+
+    function updateHUD() {
+      const total = sessionQuestions.length;
+      const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const pct = total > 0 ? Math.round(((currentIndex + 1) / total) * 100) : 0;
+
+      document.getElementById('hud-score').textContent = `🍍 ${score}`;
+      document.getElementById('hud-correct').textContent = `${correctCount} / ${total}`;
+      document.getElementById('hud-progress-text').textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+    }
+
+    function updateNavigationButtons() {
+      const prevBtn = document.getElementById('btn-prev-question');
+      const nextBtn = document.getElementById('btn-next-question');
+      const finishBtn = document.getElementById('btn-finish-quiz');
+      const isLast = currentIndex === sessionQuestions.length - 1;
+
+      prevBtn.disabled = currentIndex === 0;
+
+      if (isLast) {
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishBtn.classList.add('hidden');
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        playTone('click');
+        currentIndex--;
+        renderQuestion();
+        renderQuestionMap();
+        updateHUD();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < sessionQuestions.length - 1) {
+        playTone('click');
+        currentIndex++;
+        renderQuestion();
+        renderQuestionMap();
+        updateHUD();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      playTone('click');
+      currentIndex = idx;
+      renderQuestion();
+      renderQuestionMap();
+      updateHUD();
+    }
+
+    function renderQuestionMap() {
+      const mapEl = document.getElementById('question-map');
+      mapEl.innerHTML = '';
+
+      sessionQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const ans = userAnswers[idx];
+        const isCurrent = idx === currentIndex;
+
+        let cls =
+          'h-9 rounded-xl font-extrabold text-xs border transition cursor-pointer flex items-center justify-center ';
+
+        if (ans) {
+          cls += ans.isCorrect
+            ? 'bg-emerald-500 text-white border-emerald-600 '
+            : 'bg-rose-500 text-white border-rose-600 ';
+        } else {
+          cls += 'bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100 ';
+        }
+
+        if (isCurrent) {
+          cls += 'ring-3 ring-amber-500 scale-105 shadow-sm';
+        }
+
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        mapEl.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       6. HALAMAN HASIL AKHIR & GELAR KERAJAAN NANAS
+       ========================================================================= */
+    function finishQuiz() {
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      if (answeredCount < total) {
+        showToast(
+          `Kamu baru menjawab ${answeredCount} dari ${total} soal. Selesaikan semua soal dulu ya agar nilaimu maksimal!`
+        );
+        return;
+      }
+
+      playTone('fanfare');
+      hideToast();
+
+      const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const wrongCount = total - correctCount;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      let trophy = '👑';
+      let rankTitle = 'Raja / Ratu Nanas Emas';
+      let greeting = `Luar biasa, ${playerName}! Pengetahuan seni dan budayamu sangat hebat!`;
+
+      if (percentage >= 90) {
+        trophy = '👑';
+        rankTitle = 'Gelar: Mahkota Nanas Emas Agung';
+        greeting = `Fantastis, ${playerName}! Kamu menguasai hampir seluruh materi Seni & Budaya dengan sangat baik!`;
+      } else if (percentage >= 75) {
+        trophy = '🍍';
+        rankTitle = 'Gelar: Ksatria Nanas Cemerlang';
+        greeting = `Hebat sekali, ${playerName}! Terus berlatih agar semakin mahir di setiap topik!`;
+      } else if (percentage >= 50) {
+        trophy = '🌟';
+        rankTitle = 'Gelar: Penjelajah Muda Kerajaan Nanas';
+        greeting = `Bagus, ${playerName}! Kamu sudah berusaha dengan baik. Yuk coba lagi agar makin banyak yang benar!`;
+      } else {
+        trophy = '🌱';
+        rankTitle = 'Gelar: Tunas Nanas Ceria';
+        greeting = `Jangan menyerah, ${playerName}! Baca penjelasan tiap soal dan mainkan lagi untuk meraih lebih banyak Nanas Emas!`;
+      }
+
+      document.getElementById('result-trophy-emoji').textContent = trophy;
+      document.getElementById('result-title').textContent = `Selamat, ${playerName}!`;
+      document.getElementById('result-rank-badge').textContent = rankTitle;
+      document.getElementById('result-message').textContent = greeting;
+      document.getElementById('result-score').textContent = `🍍 ${score}`;
+      document.getElementById('result-correct').textContent = correctCount;
+      document.getElementById('result-wrong').textContent = wrongCount;
+      document.getElementById('result-percentage').textContent = `${percentage}%`;
+
+      // Hitung capaian per topik yang muncul dalam sesi ini
+      const breakdownEl = document.getElementById('result-topic-breakdown');
+      breakdownEl.innerHTML = '';
+
+      TOPICS.forEach(t => {
+        const indicesForTopic = sessionQuestions
+          .map((q, idx) => (q.topicId === t.id ? idx : -1))
+          .filter(idx => idx !== -1);
+
+        if (indicesForTopic.length === 0) return;
+
+        const topicCorrect = indicesForTopic.filter(idx => userAnswers[idx] && userAnswers[idx].isCorrect).length;
+        const row = document.createElement('div');
+        row.className = 'bg-white border border-amber-200 rounded-xl p-2.5 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <span class="font-bold text-slate-800 text-xs sm:text-sm truncate">${t.emoji} ${t.title}</span>
+          <span class="font-extrabold text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 shrink-0">${topicCorrect}/${indicesForTopic.length} benar</span>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      switchScreen('screen-result');
+    }
+
+    function playAgainFreshShuffle() {
+      playTone('click');
+      sessionQuestions = buildQuizSession();
+      currentIndex = 0;
+      userAnswers = {};
+      score = 0;
+
+      switchScreen('screen-quiz');
+      renderQuestion();
+      renderQuestionMap();
+      updateHUD();
+      showToast('Kuis baru dimulai dengan urutan soal dan pilihan ganda (A, B, C, D) yang diacak ulang!');
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      initLobby();
+    });
+  </script>
+</body>
+</html>
